@@ -1,4 +1,4 @@
-import json,random,sqlite3,subprocess,sys,tempfile,unittest
+import json,os,random,sqlite3,subprocess,sys,tempfile,unittest
 from pathlib import Path
 from nemotroniks_memory import Toolkit,AgentBridge,hopfield_complete
 from nemotroniks_memory.records import Memory
@@ -231,6 +231,11 @@ class Integration(unittest.TestCase):
         self.k.associations.register(assoc("s:x","Example",[],{}),"review")
         r=subprocess.run([sys.executable,"-m","nemotroniks_memory","--db",str(self.path),"serve"],input=json.dumps({"tool":"resolve_association","arguments":{"query":"Example"}})+"\n"+json.dumps({"tool":"operator_review","arguments":{}})+"\n",text=True,encoding="utf8",capture_output=True,check=True)
         a=[json.loads(x) for x in r.stdout.splitlines()];self.assertEqual(a[0]["result"]["resolved"],"s:x");self.assertFalse(a[1]["ok"])
+    def test_unicode_stdio_legacy_locale(self):
+        self.k.facts.write(fact("b","ORION-1","mass",31))
+        req=json.dumps({"tool":"ask_fact","arguments":{"question":"Какая масса ORION-1?"}},ensure_ascii=False)+"\n"
+        r=subprocess.run([sys.executable,"-m","nemotroniks_memory","--db",str(self.path),"serve"],input=req.encode("utf8"),env={**os.environ,"PYTHONIOENCODING":"cp1251"},capture_output=True,check=True)
+        self.assertEqual(json.loads(r.stdout.decode("utf8"))["result"]["answer"],"31")
     def test_reopen(self):
         self.k.records.write(rec("a"))
         with Toolkit(self.path) as b:self.assertEqual(b.records.all()[0]["id"],"a")

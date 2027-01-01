@@ -11,6 +11,9 @@ def serve(k):
         except (ValueError,TypeError,KeyError) as e:emit({"ok":False,"error":str(e)})
         except Exception:emit({"ok":False,"error":"internal tool error"})
 def main():
+    # JSON-lines protocol is UTF-8 even on legacy Windows code pages.
+    if hasattr(sys.stdin,"reconfigure"):sys.stdin.reconfigure(encoding="utf-8")
+    if hasattr(sys.stdout,"reconfigure"):sys.stdout.reconfigure(encoding="utf-8")
     p=argparse.ArgumentParser();p.add_argument("--db",default="nemotroniks.sqlite3")
     sub=p.add_subparsers(dest="cmd",required=True);sub.add_parser("init");sub.add_parser("tools");sub.add_parser("serve")
     x=sub.add_parser("call");x.add_argument("tool");x.add_argument("arguments")

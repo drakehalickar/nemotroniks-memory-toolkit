@@ -1,7 +1,7 @@
 # Reproducibility and limitations
 
 ## Test suite
-On Python 3.12.10 (Windows), 170/170 named unittest cases passed. This includes parameterized tests that use different sizes, topology, signal decay, corruption masks, input references and versions, plus direct CLI/JSON-lines integration, provenance, quarantine, write protection, and context budgets. These are synthetic correctness checks, not 170 natural-language evaluations. Run `python -m unittest discover -s tests -v`.
+On Python 3.12.10 (Windows), 171/171 named unittest cases passed. This includes parameterized tests that use different sizes, topology, signal decay, corruption masks, input references and versions, plus direct CLI/JSON-lines integration, provenance, quarantine, write protection, and context budgets. These are synthetic correctness checks, not 171 natural-language evaluations. Run `python -m unittest discover -s tests -v`.
 
 ## Synthetic scale pilot
 Run `python -m benchmarks.scale`. No private or external data is read; all entries are generated into temporary databases that are removed afterward. 50 seeded exact queries at each size, six broader queries (with no exact identifier), one unknown ID check per size. Timing uses the local CPU/SQLite, includes retrieval logic and indexed reads; synthetic queries, not GPU inference.
@@ -37,3 +37,5 @@ Synthetic demo, one atomic question. Tested with local GPT-OSS 20B and Qwen3.5 4
 - W3C SHACL: https://www.w3.org/TR/shacl/
 
 This toolkit is an independent engineering prototype using established ideas. We have not demonstrated novelty, superiority or generalization at production scales. Feedback and independent verification are welcome.
+
+Version 0.1.1 adds explicit UTF-8 JSON-lines input/output and a Windows legacy-code-page regression test. The initial private tag 0.1.0 could safely abstain on Cyrillic pipe input instead of resolving it; fixed before public release.

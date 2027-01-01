@@ -1,6 +1,6 @@
 # Nemotroniks Memory Toolkit
 
-**Local, CPU-first, modular associative memory for AI agents.** Experimental release 0.1.0. Python 3.10+; standard library and SQLite at runtime; no GPU, embeddings service, external AI API, or heavy memory framework required. Your LLM may still need separate compute.
+**Local, CPU-first, modular associative memory for AI agents.** Experimental release 0.1.1. Python 3.10+; standard library and SQLite at runtime; no GPU, embeddings service, external AI API, or heavy memory framework required. Your LLM may still need separate compute.
 
 > This is a research prototype, not a production-grade memory system, a universal semantic search engine, or demonstrated AGI. We are interested in independent reproduction, feedback and stress tests on much larger corpora, particularly multilingual natural-language queries, high-degree graphs, conflicting records, concurrent readers/writers and independently adapting neural modules.
 

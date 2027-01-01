@@ -1,0 +1,45 @@
+{
+  "status": "tool_results",
+  "model": "gpt-oss:20b",
+  "calls": [
+    {
+      "tool": "ask_fact",
+      "requested_arguments": {
+        "question": "What is the mass of Orion-1?"
+      },
+      "arguments": {
+        "question": "╨Ъ╨░╨║╨░╤П ╨╝╨░╤Б╤Б╨░ ORION-1?"
+      },
+      "result": {
+        "status": "ok",
+        "answer": "31",
+        "unit": "kg",
+        "sources": [
+          "F1"
+        ],
+        "trace": [
+          {
+            "entity": "orion-1",
+            "field": "mass",
+            "value": 31,
+            "type": "integer",
+            "unit": "kg",
+            "sources": [
+              "F1"
+            ],
+            "source_records": [
+              {
+                "id": "F1",
+                "source": "demo-fact",
+                "revision": 1,
+                "path": "Research/Instrument"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "prompt_tokens": 415,
+  "completion_tokens": 43
+}

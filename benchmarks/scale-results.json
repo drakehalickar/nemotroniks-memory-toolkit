@@ -1,0 +1,48 @@
+{
+  "records": [
+    {
+      "records": 100,
+      "build_seconds": 0.402570399994147,
+      "db_bytes": 1835008,
+      "exact_queries": 50,
+      "correct": 50,
+      "unknown_ok": true,
+      "exact_p50_ms": 1.1621500016190112,
+      "exact_p95_ms": 1.2934999977005646,
+      "broad_p50_ms": 2.8617000061785802,
+      "broad_p95_ms": 4.675899996072985
+    },
+    {
+      "records": 1000,
+      "build_seconds": 6.1472217999980785,
+      "db_bytes": 8470528,
+      "exact_queries": 50,
+      "correct": 50,
+      "unknown_ok": true,
+      "exact_p50_ms": 1.5789499957463704,
+      "exact_p95_ms": 1.663700008066371,
+      "broad_p50_ms": 16.802499994810205,
+      "broad_p95_ms": 29.211600005510263
+    },
+    {
+      "records": 10000,
+      "build_seconds": 86.2795186000003,
+      "db_bytes": 76177408,
+      "exact_queries": 50,
+      "correct": 50,
+      "unknown_ok": true,
+      "exact_p50_ms": 6.167150000692345,
+      "exact_p95_ms": 6.583700000192039,
+      "broad_p50_ms": 178.75710000225808,
+      "broad_p95_ms": 325.073700005305
+    }
+  ],
+  "graph": {
+    "nodes": 1000,
+    "edges": 3000,
+    "queries": 30,
+    "median_ms": 0.3588999970816076,
+    "max_visits": 40,
+    "truncated": 0
+  }
+}

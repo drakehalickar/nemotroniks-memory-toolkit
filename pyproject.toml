@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nemotroniks-memory-toolkit"
+version = "0.1.0"
+description = "Local-first associative memory, bounded graph activation and typed fact tools for AI agents"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Nemotroniks contributors"}]
+dependencies = []
+
+[project.scripts]
+nemotroniks-memory = "nemotroniks_memory.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["nemotroniks_memory*"]
